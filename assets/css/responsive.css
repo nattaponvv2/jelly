@@ -1,0 +1,142 @@
+/* =============================================
+   Responsive Styles
+   ร้านเฉาก๊วยออนไลน์
+   ============================================= */
+
+/* Tablet — max 992px */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 2.2rem; }
+
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .story-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .delivery-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .product-detail-grid { grid-template-columns: 1fr; }
+
+    .cart-layout { grid-template-columns: 1fr; }
+
+    .checkout-layout { grid-template-columns: 1fr; }
+
+    .profile-layout { grid-template-columns: 1fr; }
+
+    .about-features { grid-template-columns: repeat(2, 1fr); }
+
+    .cart-summary,
+    .checkout-summary { position: static; }
+}
+
+/* Tablet Small — max 768px */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-user-menu .user-name { display: none; }
+    .hamburger { display: flex; }
+
+    .nav-container { height: 60px; }
+
+    .hero { height: 55vh; min-height: 400px; }
+    .hero h1 { font-size: 1.8rem; }
+    .hero p { font-size: 1rem; }
+
+    .section { padding: 50px 0; }
+    .section-title { font-size: 1.6rem; }
+
+    .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+    .delivery-grid { grid-template-columns: 1fr; }
+
+    .footer-grid { grid-template-columns: 1fr; }
+
+    .form-container { padding: 2rem; margin: 0 10px; }
+
+    /* Cart table responsive */
+    .cart-table thead { display: none; }
+    .cart-table, .cart-table tbody, .cart-table tr, .cart-table td {
+        display: block;
+        width: 100%;
+    }
+    .cart-table tr {
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-none);
+        background: var(--color-bg-white);
+    }
+    .cart-table td {
+        border: none;
+        padding: 6px 0;
+    }
+    .cart-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        display: inline-block;
+        width: 100px;
+        color: var(--color-text-light);
+    }
+
+    .product-detail-info h1 { font-size: 1.5rem; }
+    .product-detail-price { font-size: 1.8rem; }
+
+    .breadcrumb { font-size: 0.8rem; }
+}
+
+/* Mobile — max 480px */
+@media (max-width: 480px) {
+    .product-grid { grid-template-columns: 1fr; }
+
+    .hero { height: 50vh; min-height: 350px; }
+    .hero h1 { font-size: 1.5rem; }
+    .hero-badge { font-size: 0.75rem; padding: 4px 14px; }
+
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .hero-buttons .btn { width: 100%; max-width: 280px; }
+
+    .steps-grid { grid-template-columns: 1fr; }
+    .step-card { padding: 1.5rem 1rem; }
+
+    .about-features { grid-template-columns: 1fr; }
+
+    .category-filter { gap: 8px; }
+    .filter-btn { padding: 8px 16px; font-size: 0.85rem; }
+
+    .product-detail-actions { flex-direction: column; }
+    .product-detail-actions .btn { width: 100%; }
+
+    .quantity-selector { justify-content: center; }
+
+    .section { padding: 40px 0; }
+    .section-title { font-size: 1.4rem; }
+    .section-subtitle { font-size: 0.95rem; }
+
+    .form-container { padding: 1.5rem; }
+
+    .payment-amount .amount { font-size: 2rem; }
+
+    .orders-table, .orders-table thead, .orders-table tbody, .orders-table tr, .orders-table th, .orders-table td {
+        display: block;
+        width: 100%;
+    }
+    .orders-table thead { display: none; }
+    .orders-table tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-none);
+        padding: 1rem;
+    }
+    .orders-table td {
+        padding: 4px 0;
+        border: none;
+    }
+    .orders-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        display: inline-block;
+        width: 120px;
+        color: var(--color-text-light);
+    }
+}
