@@ -6,12 +6,9 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'หน้าแรก';
 $bodyClass = 'home-page';
 $pageStylesheet = 'home.css';
-$heroImage = 'grass-jelly-hero.jpg';
-$heroImagePath = __DIR__ . '/assets/images/hero/' . $heroImage;
-$hasHeroImage = is_file($heroImagePath);
-$heroVideo = 'hero-video.mp4';
-$heroVideoPath = __DIR__ . '/assets/videos/' . $heroVideo;
-$hasHeroVideo = is_file($heroVideoPath);
+// ภาพพระเอกของหน้าแรก: เฉาก๊วยถ้วยดั้งเดิม วางบนเขียงไม้ (แรงบันดาลใจจากสไตล์ AUBE)
+$heroDish = 'product-1.jpg';
+$hasHeroDish = is_file(__DIR__ . '/assets/images/products/' . $heroDish);
 $products = fetchAll(
     "SELECT p.*, c.name AS category_name
      FROM products p
@@ -66,46 +63,43 @@ $toppingProduct = fetchOne(
 include __DIR__ . '/includes/header.php';
 ?>
 
-<section class="home-hero">
-    <div class="home-hero-inner">
-        <div class="home-hero-copy">
-            <p class="home-eyebrow">เฉาก๊วยสมุนไพร · นครปฐม</p>
-            <h1>เย็นชื่นใจ<br>ในแบบที่คุ้นเคย</h1>
-            <p class="home-hero-description">เฉาก๊วยเนื้อนุ่ม หอมเย็น เลือกอร่อยได้ทั้งถ้วยดั้งเดิม เครื่องดื่ม และท็อปปิงที่ชอบ</p>
-            <div class="home-hero-actions">
-                <a class="home-hero-cta" href="<?= SITE_URL ?>/products.php">
-                    เลือกเมนูที่ชอบ <span aria-hidden="true">→</span>
-                </a>
-                <span class="home-hero-note">ทำสดใหม่ทุกวัน<br>จากร้านในนครปฐม</span>
-            </div>
-        </div>
-        <figure class="home-hero-photo">
-            <?php if ($hasHeroVideo): ?>
-                <video id="heroVideo" class="home-hero-video" autoplay loop muted playsinline poster="<?= $hasHeroImage ? SITE_URL . '/assets/images/hero/' . rawurlencode($heroImage) : '' ?>">
-                    <source src="<?= SITE_URL ?>/assets/videos/hero-video.mp4" type="video/mp4">
-                    <source src="<?= SITE_URL ?>/assets/videos/<?= rawurlencode('ขอเป็นวิดีโอ_dc87933a.mp4') ?>" type="video/mp4">
-                    <?php if ($hasHeroImage): ?>
-                        <img src="<?= SITE_URL ?>/assets/images/hero/<?= rawurlencode($heroImage) ?>"
-                             alt="เครื่องดื่มเย็นใส่วุ้นเฉาก๊วย">
-                    <?php endif; ?>
-                </video>
-                <div class="hero-video-controls" aria-label="แถบควบคุมวิดีโอ">
-                    <button type="button" class="hero-video-btn" id="heroPlayPauseBtn" aria-label="หยุดวิดีโอ" title="หยุด/เล่นวิดีโอ">
-                        <span class="icon-pause" aria-hidden="true">⏸</span>
-                        <span class="icon-play" aria-hidden="true" style="display:none;">▶</span>
-                    </button>
-                    <button type="button" class="hero-video-btn" id="heroMuteBtn" aria-label="เปิดเสียง" title="เปิด/ปิดเสียง">
-                        <span class="icon-muted" aria-hidden="true">🔇</span>
-                        <span class="icon-unmuted" aria-hidden="true" style="display:none;">🔊</span>
-                    </button>
-                </div>
-            <?php elseif ($hasHeroImage): ?>
-                <img src="<?= SITE_URL ?>/assets/images/hero/<?= rawurlencode($heroImage) ?>"
-                     alt="เครื่องดื่มเย็นใส่วุ้นสีเขียว" fetchpriority="high">
-            <?php else: ?>
-                <div class="home-photo-fallback" aria-hidden="true"></div>
+<section class="home-hero" aria-labelledby="homeHeroTitle">
+    <div class="home-hero-meta home-hero-meta--top">
+        <span>เฉาก๊วยสมุนไพร · นครปฐม</span>
+        <span>สูตรดั้งเดิม ทำสดใหม่ทุกวัน</span>
+    </div>
+
+    <div class="home-hero-stage" aria-hidden="true">
+        <div class="home-hero-board"></div>
+        <div class="home-hero-dish">
+            <?php if ($hasHeroDish): ?>
+                <img src="<?= SITE_URL ?>/assets/images/products/<?= rawurlencode($heroDish) ?>"
+                     alt="" fetchpriority="high" width="1408" height="768">
             <?php endif; ?>
-        </figure>
+        </div>
+        <span class="home-hero-crumb c1"></span>
+        <span class="home-hero-crumb c2"></span>
+        <span class="home-hero-crumb c3"></span>
+        <span class="home-hero-crumb c4"></span>
+        <span class="home-hero-crumb c5"></span>
+        <span class="home-hero-leaf l1"></span>
+        <span class="home-hero-leaf l2"></span>
+    </div>
+
+    <div class="home-hero-copy">
+        <h1 id="homeHeroTitle">
+            <span class="home-hero-line">ความเย็นเริ่มต้น</span>
+            <span class="home-hero-line home-hero-line--soft">จากถ้วยเล็ก ๆ</span>
+        </h1>
+        <p class="home-hero-description">เฉาก๊วยเนื้อนุ่ม หอมสมุนไพร ราดน้ำเชื่อมเย็นฉ่ำ<br class="home-br-desktop">แก้ร้อนใน ดับกระหาย สั่งง่ายส่งถึงมือ</p>
+        <a class="home-hero-cta" href="<?= SITE_URL ?>/products.php">
+            เลือกเมนูที่ชอบ <span aria-hidden="true">↗</span>
+        </a>
+    </div>
+
+    <div class="home-hero-meta home-hero-meta--bottom">
+        <span>จัดส่ง <?= sanitize(DELIVERY_DAYS) ?> · <?= sanitize(DELIVERY_HOURS) ?></span>
+        <a href="#our-story">เลื่อนลงเพื่อรู้จักเรา <span aria-hidden="true">↓</span></a>
     </div>
 </section>
 

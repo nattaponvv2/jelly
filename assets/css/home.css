@@ -1,30 +1,34 @@
 /* =============================================
-   Shake Shack Homepage Stylesheet
-   Based on shake-shack.design.md:
-   - Full-bleed Forest Green (#418613) hero ground
-   - Food photography canvas with black text card overlapping bottom-left
-   - Jost typography across all tiers (60px display h1 down to 14px nav)
-   - White pill button inside hero text card
-   - Pure white mid-section canvas (#ffffff)
-   - Pure black footer canvas (#000000)
-   - 30px pill buttons and flat 0px card radius
-   - Flat elevation (zero drop shadows)
+   หน้าแรก — สไตล์ "เขียงไม้บนพื้นครีม"
+   แรงบันดาลใจจาก AUBE (threeui.com) เขียนใหม่เองทั้งหมด ไม่ใช้ Three.js
+   - พื้นครีมอุ่น ตัวอักษรน้ำตาลเข้ม
+   - สินค้าวางเด่นกลางจอบนเขียงไม้ในมุมเปอร์สเปกทีฟ
+   - หัวข้อ serif (Noto Serif Thai) ให้ความรู้สึกพรีเมียมแต่เป็นกันเอง
    ============================================= */
 
 body.home-page {
-    background: #ffffff;
-    color: #000000;
+    --home-cream: #F4ECDF;
+    --home-cream-light: #FBF6EE;
+    --home-ink: #2E1F15;
+    --home-ink-soft: #6B5140;
+    --home-muted: #9A8471;
+    --home-line: #E4D7C4;
+    --home-serif: 'Noto Serif Thai', 'Prompt', serif;
+
+    background: var(--home-cream-light);
+    color: var(--home-ink);
     font-family: var(--font-body);
 }
 
 /* =============================================
-   Sticky Navigation — Top Nav Override
+   Navigation (ทับพื้นครีมของ hero)
    ============================================= */
 body.home-page .sticky-nav {
     position: sticky;
     top: 0;
-    background: #ffffff;
-    border-bottom: 1px solid var(--color-hairline);
+    background: rgba(244, 236, 223, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--home-line);
     box-shadow: none;
 }
 
@@ -33,11 +37,11 @@ body.home-page .nav-container {
 }
 
 body.home-page .logo {
-    color: #000000;
-    font-size: 1.25rem;
+    color: var(--home-ink);
+    font-family: var(--home-serif);
+    font-size: 1.2rem;
     font-weight: 700;
     white-space: nowrap;
-    letter-spacing: -0.02em;
 }
 
 body.home-page .logo-icon,
@@ -56,12 +60,10 @@ body.home-page .nav-links {
 }
 
 body.home-page .nav-link {
-    color: #000000;
+    color: var(--home-ink);
     font-family: var(--font-heading);
     font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-weight: 500;
 }
 
 body.home-page .nav-link:hover,
@@ -75,24 +77,24 @@ body.home-page .nav-actions {
 }
 
 body.home-page .nav-cart {
-    color: #000000;
+    color: var(--home-ink);
 }
 
 body.home-page .nav-login-btn {
     padding: 8px 18px;
-    border: 1px solid #000000;
+    border: 1px solid var(--home-ink);
     border-radius: var(--radius-pill);
-    background: #ffffff;
-    color: #000000 !important;
+    background: transparent;
+    color: var(--home-ink) !important;
     font-family: var(--font-heading);
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: 600;
     transition: var(--transition);
 }
 
 body.home-page .nav-login-btn:hover {
-    background: #f5f5f5;
-    color: #000000;
+    background: var(--home-ink);
+    color: var(--home-cream) !important;
 }
 
 .home-nav-order,
@@ -122,199 +124,225 @@ body.home-page .nav-login-btn:hover {
 }
 
 /* =============================================
-   Shake Shack Hero: Forest Green Canvas & Black Card
+   Hero: เขียงไม้ + ถ้วยเฉาก๊วยกลางจอ
    ============================================= */
 .home-hero {
-    overflow: hidden;
-    background-color: var(--color-primary); /* Saturated Forest Green #418613 */
     position: relative;
-}
-
-.home-hero-inner {
     display: grid;
-    max-width: 1440px;
-    min-height: 600px;
-    grid-template-columns: minmax(380px, 1fr) minmax(0, 1.25fr);
-    margin: 0 auto;
-    position: relative;
-    align-items: stretch;
+    grid-template-rows: auto minmax(300px, 1fr) auto auto;
+    min-height: min(calc(100vh - 68px), 880px);
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 38%, #FBF5EA 0%, rgba(251, 245, 234, 0) 60%),
+        var(--home-cream);
+    text-align: center;
 }
 
-/* Black text card overlapping / anchoring left hero */
+.home-hero-meta {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px clamp(20px, 4vw, 48px);
+    color: var(--home-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+}
+
+.home-hero-meta--bottom {
+    border-top: 1px solid var(--home-line);
+}
+
+.home-hero-meta a {
+    color: var(--home-ink-soft);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.home-hero-meta a:hover {
+    color: var(--color-primary);
+}
+
+/* ---------- เวที: เขียงไม้ในมุมเปอร์สเปกทีฟ ---------- */
+.home-hero-stage {
+    position: relative;
+    perspective: 1100px;
+    perspective-origin: 50% 0%;
+}
+
+.home-hero-board {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(1060px, 108vw);
+    height: clamp(260px, 40vh, 420px);
+    border-radius: 34px;
+    transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-3deg);
+    transform-style: preserve-3d;
+    background:
+        /* ลายเสี้ยนไม้ */
+        repeating-linear-gradient(
+            92deg,
+            rgba(90, 52, 24, 0.10) 0 2px,
+            transparent 2px 11px,
+            rgba(255, 236, 205, 0.07) 11px 13px,
+            transparent 13px 23px
+        ),
+        /* ตาไม้ */
+        radial-gradient(ellipse 9% 5% at 28% 38%, rgba(92, 54, 26, 0.35), transparent 70%),
+        radial-gradient(ellipse 6% 3% at 74% 64%, rgba(92, 54, 26, 0.28), transparent 70%),
+        /* สีเนื้อไม้ */
+        linear-gradient(100deg, #B9824F 0%, #CC9762 26%, #C08A55 52%, #D3A06B 74%, #B37B49 100%);
+    box-shadow:
+        0 16px 0 #7E5130,                       /* ความหนาเขียง */
+        0 16px 0 1px rgba(60, 35, 15, 0.25),
+        0 70px 90px -20px rgba(70, 42, 18, 0.45); /* เงาบนพื้น */
+}
+
+/* ---------- ถ้วยเฉาก๊วย (จานกลม) ---------- */
+.home-hero-dish {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    z-index: 2;
+    width: clamp(200px, 22vw, 300px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: clamp(8px, 1vw, 12px) solid #F7F0E4;
+    background: #2a1c12;
+    box-shadow:
+        0 0 0 1px rgba(120, 85, 55, 0.25),
+        0 36px 50px -18px rgba(50, 28, 10, 0.65),
+        0 12px 18px -6px rgba(50, 28, 10, 0.35);
+    transform: translate(-50%, -50%);
+    animation: homeDishFloat 7s ease-in-out infinite;
+}
+
+.home-hero-dish img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% 58%;
+    transform: scale(1.55);
+    transform-origin: 56% 58%;
+}
+
+@keyframes homeDishFloat {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, calc(-50% - 10px)); }
+}
+
+/* ---------- ก้อนเฉาก๊วยและใบเตยวางรอบ ๆ ---------- */
+.home-hero-crumb,
+.home-hero-leaf {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.home-hero-crumb {
+    width: 18px;
+    height: 16px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #4a3527 0%, #1f140d 60%);
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.18),
+        0 6px 8px -3px rgba(40, 22, 8, 0.55);
+}
+
+.home-hero-crumb.c1 { left: 27%; top: 64%; transform: rotate(14deg); }
+.home-hero-crumb.c2 { left: 31%; top: 72%; width: 13px; height: 12px; transform: rotate(-22deg); }
+.home-hero-crumb.c3 { left: 68%; top: 60%; transform: rotate(32deg); }
+.home-hero-crumb.c4 { left: 72%; top: 70%; width: 12px; height: 11px; transform: rotate(-8deg); }
+.home-hero-crumb.c5 { left: 64%; top: 76%; width: 15px; height: 14px; transform: rotate(48deg); }
+
+.home-hero-leaf {
+    width: 54px;
+    height: 16px;
+    border-radius: 50% 0 50% 0;
+    background: linear-gradient(90deg, #4E7A2E, #7FA64A);
+    box-shadow: 0 6px 8px -3px rgba(40, 60, 15, 0.4);
+}
+
+.home-hero-leaf.l1 { left: 22%; top: 55%; transform: rotate(-28deg); }
+.home-hero-leaf.l2 { left: 75%; top: 78%; width: 42px; transform: rotate(18deg); }
+
+/* ---------- ข้อความหลัก ---------- */
 .home-hero-copy {
-    background: var(--color-surface-dark); /* Pure Black #000000 */
-    color: #ffffff;
-    padding: clamp(40px, 6vw, 75px) clamp(30px, 5vw, 65px);
+    position: relative;
+    z-index: 3;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    position: relative;
-    z-index: 2;
-    border-radius: var(--radius-none); /* Flat 0px */
-}
-
-.home-eyebrow,
-.home-kicker {
-    color: #a0a0a0;
-    font-family: var(--font-heading);
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-
-.home-eyebrow {
-    margin-bottom: 16px;
-    color: #ffffff;
-}
-
-.home-kicker {
-    color: var(--color-ink-muted);
-    margin-bottom: 6px;
+    align-items: center;
+    padding: clamp(8px, 2vh, 20px) 20px clamp(28px, 4vh, 44px);
 }
 
 .home-hero-copy h1 {
-    margin: 0 0 18px;
-    color: #ffffff;
-    font-family: var(--font-heading);
-    font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+    margin: 0 0 14px;
+    color: var(--home-ink);
+    font-family: var(--home-serif);
+    font-size: clamp(2.1rem, 4.6vw, 3.9rem);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.home-hero-line {
+    display: block;
+}
+
+.home-hero-line--soft {
+    color: var(--home-ink-soft);
+    font-weight: 400;
 }
 
 .home-hero-description {
-    max-width: 480px;
-    margin-bottom: 28px;
-    color: #d1d5db;
-    font-size: 1.05rem;
-    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 0 24px;
+    color: var(--home-ink-soft);
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
-.home-hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-/* White Pill CTA inside the Black Card (Mirroring Shake Shack secondary pill) */
 .home-hero-cta {
     display: inline-flex;
     min-height: 48px;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     padding: 11px 26px;
     border-radius: var(--radius-pill);
-    background: #ffffff;
-    border: 1px solid #ffffff;
-    color: #000000 !important;
+    background: var(--home-ink);
+    border: 1px solid var(--home-ink);
+    color: var(--home-cream) !important;
     font-family: var(--font-heading);
     font-size: 0.95rem;
-    font-weight: 700;
-    transition: var(--transition);
+    font-weight: 600;
     text-decoration: none;
+    transition: var(--transition);
 }
 
 .home-hero-cta:hover {
-    background: #f0f0f0;
-    color: #000000 !important;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
 }
 
-.home-hero-note {
-    padding-left: 16px;
-    border-left: 1px solid #404040;
-    color: #9ca3af;
-    font-size: 0.78rem;
-    line-height: 1.5;
-}
-
-/* Full-bleed food photograph / video over the Forest Green Ground */
-.home-hero-photo {
-    position: relative;
-    min-height: 560px;
-    margin: 0;
-    overflow: hidden;
-    background-color: var(--color-primary);
-}
-
-.home-hero-photo > img,
-.home-hero-photo > video,
-.home-hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border: none;
-    display: block;
-}
-
-.hero-video-controls {
-    position: absolute;
-    right: 18px;
-    bottom: 18px;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.hero-video-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: var(--radius-full);
-    background: rgba(0, 0, 0, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 0.95rem;
-    backdrop-filter: blur(4px);
-    transition: var(--transition);
-}
-
-.hero-video-btn:hover {
-    background: #000000;
-    border-color: #ffffff;
-    transform: scale(1.06);
-}
-
-.home-photo-fallback {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--color-primary) 0%, #1e3a0e 100%);
-}
-
-.home-photo-credit {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    padding: 5px 10px;
-    background: rgba(0, 0, 0, 0.75);
-    color: #d1d5db;
-    font-size: 0.68rem;
-    line-height: 1.4;
-    border-radius: var(--radius-none);
-}
-
-.home-photo-credit a {
-    color: #ffffff;
-    text-decoration: underline;
-    text-underline-offset: 2px;
+.home-hero-cta:focus-visible,
+.home-hero-meta a:focus-visible {
+    outline: 3px solid rgba(184, 90, 29, 0.4);
+    outline-offset: 3px;
 }
 
 /* =============================================
-   Mid-Section: White Canvas (#ffffff)
+   ส่วนเนื้อหาถัดไป: พื้นครีมอ่อน หัวข้อ serif
    ============================================= */
 .home-story {
-    padding: 80px 0;
-    background: #ffffff;
-    border-bottom: 1px solid var(--color-hairline);
+    padding: 90px 0;
+    background: var(--home-cream-light);
+    border-bottom: 1px solid var(--home-line);
 }
 
 .home-story-grid {
@@ -324,20 +352,30 @@ body.home-page .nav-login-btn:hover {
     gap: clamp(36px, 8vw, 100px);
 }
 
-.home-story-heading h2,
-.home-section-heading h2 {
-    margin: 8px 0 0;
-    color: #000000;
+.home-kicker {
+    margin-bottom: 6px;
+    color: var(--color-primary);
     font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.home-story-heading h2,
+.home-section-heading h2,
+.home-toppings-copy h2 {
+    margin: 8px 0 0;
+    color: var(--home-ink);
+    font-family: var(--home-serif);
     font-size: clamp(1.8rem, 3vw, 2.5rem);
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.3;
 }
 
 .home-story-copy > p {
     max-width: 560px;
     margin-bottom: 22px;
-    color: var(--color-ink-muted);
+    color: var(--home-ink-soft);
     font-size: 1.05rem;
     line-height: 1.8;
 }
@@ -351,23 +389,26 @@ body.home-page .nav-login-btn:hover {
 
 .home-story-details span {
     padding: 6px 14px;
-    border: 1px solid var(--color-hairline);
+    border: 1px solid var(--home-line);
     border-radius: var(--radius-pill);
-    color: #000000;
+    background: #fff;
+    color: var(--home-ink);
     font-family: var(--font-heading);
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .home-text-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #000000;
+    color: var(--home-ink);
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
     transition: var(--transition);
 }
 
@@ -376,17 +417,17 @@ body.home-page .nav-login-btn:hover {
 }
 
 /* =============================================
-   Products & Bestsellers Sections
+   สินค้าขายดี / สินค้าทั้งหมด
    ============================================= */
 .home-bestsellers {
-    padding: 70px 0 40px;
-    background: #ffffff;
+    padding: 80px 0 40px;
+    background: var(--home-cream-light);
 }
 
 .home-products {
-    padding: 70px 0 90px;
-    background: #ffffff;
-    border-top: 1px solid var(--color-hairline);
+    padding: 80px 0 100px;
+    background: var(--home-cream-light);
+    border-top: 1px solid var(--home-line);
 }
 
 .home-section-heading {
@@ -402,7 +443,7 @@ body.home-page .nav-login-btn:hover {
 }
 
 .home-section-heading > div > p:last-child {
-    color: var(--color-ink-muted);
+    color: var(--home-ink-soft);
     font-size: 0.98rem;
 }
 
@@ -412,13 +453,13 @@ body.home-page .nav-login-btn:hover {
 }
 
 /* =============================================
-   Toppings Section (Minimal Flat Feature)
+   ท็อปปิ้ง: แถบสีครีมเข้ม การ์ดสีขาว
    ============================================= */
 .home-toppings {
-    padding: 60px 0 70px;
-    background: #f7f7f7;
-    border-top: 1px solid var(--color-hairline);
-    border-bottom: 1px solid var(--color-hairline);
+    padding: 70px 0 80px;
+    background: var(--home-cream);
+    border-top: 1px solid var(--home-line);
+    border-bottom: 1px solid var(--home-line);
 }
 
 .home-toppings-layout {
@@ -431,17 +472,12 @@ body.home-page .nav-login-btn:hover {
 .home-toppings-copy h2 {
     max-width: 540px;
     margin: 8px 0 16px;
-    color: #000000;
-    font-family: var(--font-heading);
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-    font-weight: 700;
-    line-height: 1.3;
 }
 
 .home-toppings-copy > p:last-child {
     max-width: 520px;
     margin: 0;
-    color: var(--color-ink-muted);
+    color: var(--home-ink-soft);
     font-size: 1rem;
     line-height: 1.8;
 }
@@ -453,33 +489,30 @@ body.home-page .nav-login-btn:hover {
     justify-content: flex-end;
     gap: 10px;
     padding: clamp(24px, 4vw, 36px);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-none);
+    border: 1px solid var(--home-line);
+    border-radius: 20px;
     background: #ffffff;
-    color: #000000;
-    box-shadow: none;
+    color: var(--home-ink);
+    box-shadow: 0 18px 40px -28px rgba(60, 35, 15, 0.45);
     text-decoration: none;
-    transition: border-color 0.2s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .home-toppings-card:hover {
-    border-color: #000000;
-    transform: none;
-    box-shadow: none;
+    transform: translateY(-4px);
+    box-shadow: 0 26px 50px -28px rgba(60, 35, 15, 0.55);
 }
 
 .home-toppings-category {
+    color: var(--color-primary);
     font-family: var(--font-heading);
-    color: var(--color-ink-muted);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .home-toppings-name {
-    color: #000000;
-    font-family: var(--font-heading);
+    color: var(--home-ink);
+    font-family: var(--home-serif);
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.35;
@@ -488,7 +521,7 @@ body.home-page .nav-login-btn:hover {
 .home-toppings-description {
     display: -webkit-box;
     overflow: hidden;
-    color: var(--color-ink-muted);
+    color: var(--home-ink-soft);
     font-size: 0.92rem;
     line-height: 1.7;
     -webkit-box-orient: vertical;
@@ -502,15 +535,14 @@ body.home-page .nav-login-btn:hover {
     gap: 14px;
     margin-top: 10px;
     padding-top: 14px;
-    border-top: 1px solid var(--color-hairline);
-    color: #000000;
+    border-top: 1px solid var(--home-line);
     font-size: 0.88rem;
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .home-toppings-footer strong {
-    color: #000000;
+    color: var(--home-ink);
     font-family: var(--font-price);
     font-size: 1.3rem;
 }
@@ -520,13 +552,12 @@ body.home-page .nav-login-btn:hover {
 }
 
 /* =============================================
-   Footer Override for Home Page: Pure Black Canvas
+   Footer หน้าแรก: น้ำตาลเข้ม
    ============================================= */
 body.home-page .site-footer {
     padding: 60px 0 30px;
     background: var(--color-surface-dark);
     color: #ffffff;
-    border-top: 1px solid #1a1a1a;
 }
 
 body.home-page .site-footer a,
@@ -534,42 +565,27 @@ body.home-page .site-footer h3,
 body.home-page .site-footer .footer-title {
     color: #ffffff;
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 body.home-page .site-footer a:hover {
-    color: var(--color-primary);
+    color: #E6B98A;
 }
 
 body.home-page .site-footer .footer-desc,
 body.home-page .site-footer .footer-info {
-    color: #a0a0a0;
+    color: #CBB8A6;
 }
 
 body.home-page .site-footer .footer-bottom {
-    border-top: 1px solid #222222;
-    color: #707070;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #A8927F;
 }
 
 /* =============================================
-   Responsive Breakpoints
+   Responsive
    ============================================= */
 @media (max-width: 992px) {
-    .home-hero-inner {
-        grid-template-columns: 1fr;
-        min-height: auto;
-    }
-
-    .home-hero-copy {
-        order: 2;
-        padding: 44px 32px 40px;
-    }
-
-    .home-hero-photo {
-        order: 1;
-        min-height: 420px;
-    }
-
     .home-toppings-layout {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -594,12 +610,47 @@ body.home-page .site-footer .footer-bottom {
         display: none;
     }
 
-    .home-hero-copy h1 {
-        font-size: clamp(2.1rem, 7vw, 3rem);
+    .home-hero {
+        grid-template-rows: auto 320px auto auto;
+        min-height: 0;
     }
 
-    .home-hero-photo {
-        min-height: 340px;
+    .home-hero-meta--top span:last-child {
+        display: none;
+    }
+
+    .home-hero-meta--top {
+        justify-content: center;
+    }
+
+    .home-hero-board {
+        top: 50%;
+        width: 150vw;
+        height: 220px;
+        border-radius: 26px;
+    }
+
+    .home-hero-dish {
+        top: 43%;
+        width: 210px;
+    }
+
+    .home-hero-crumb.c1 { left: 12%; }
+    .home-hero-crumb.c2 { left: 18%; }
+    .home-hero-crumb.c3 { left: 82%; }
+    .home-hero-crumb.c4 { left: 86%; }
+    .home-hero-crumb.c5 { left: 76%; top: 80%; }
+    .home-hero-leaf.l1 { left: 6%; }
+    .home-hero-leaf.l2 { left: 80%; top: 84%; }
+
+    .home-br-desktop {
+        display: none;
+    }
+
+    .home-hero-meta--bottom {
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.76rem;
     }
 
     .home-story-grid {
@@ -615,23 +666,19 @@ body.home-page .site-footer .footer-bottom {
 }
 
 @media (max-width: 540px) {
-    .home-hero-copy {
-        padding: 34px 20px 30px;
-    }
-
-    .home-hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
     .home-hero-cta {
         width: 100%;
+        max-width: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-hero-dish {
+        animation: none;
     }
 
-    .home-hero-note {
-        padding-left: 0;
-        border-left: none;
-        border-top: 1px solid #333333;
-        padding-top: 10px;
+    .home-hero-cta:hover,
+    .home-toppings-card:hover {
+        transform: none;
     }
 }
