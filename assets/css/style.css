@@ -13,44 +13,44 @@
    CSS Variables / Design Tokens
    ============================================= */
 :root {
-    /* Color Palette */
-    --color-primary: #418613;          /* Shake Shack Forest Green Voltage */
-    --color-primary-light: #4ea217;
-    --color-primary-dark: #356e0f;
-    --color-secondary: #000000;        /* Pure Black Ink */
-    --color-ink: #000000;              /* Pure Black Ink */
-    --color-ink-muted: #707070;        /* Muted Gray secondary text */
-    --color-canvas: #ffffff;           /* Structural White */
-    --color-hairline: #e6e6e6;         /* Light Hairline divider/border */
-    --color-accent: #418613;           /* Restrained: only brand green */
-    --color-accent-light: #4ea217;
-    --color-bg: #ffffff;               /* White canvas */
-    --color-bg-alt: #f7f7f7;           /* Minimal subtle surface */
+    /* Warm cream, caramel, and chocolate palette */
+    --color-primary: #B85A1D;
+    --color-primary-light: #CF7434;
+    --color-primary-dark: #964416;
+    --color-secondary: #3E281D;
+    --color-ink: #3E281D;
+    --color-ink-muted: #8B7565;
+    --color-canvas: #FFFAF2;
+    --color-hairline: #E9DED0;
+    --color-accent: #B85A1D;
+    --color-accent-light: #CF7434;
+    --color-bg: #FFFAF2;
+    --color-bg-alt: #F5EBDD;
     --color-bg-white: #ffffff;
-    --color-surface-dark: #000000;     /* Footer & hero text card */
-    --color-text: #000000;             /* Pure black text */
-    --color-text-light: #707070;       /* Muted text */
-    --color-text-muted: #707070;       /* Muted text */
-    --color-border: #e6e6e6;           /* Structural hairline */
-    --color-success: #418613;          /* Success green aligns with primary */
+    --color-surface-dark: #3A2418;
+    --color-text: #3E281D;
+    --color-text-light: #8B7565;
+    --color-text-muted: #8B7565;
+    --color-border: #E9DED0;
+    --color-success: #5A8C3C;          /* Natural Green */
     --color-warning: #d97706;
     --color-error: #dc2626;
     --color-info: #2563eb;
 
-    /* Typography Hierarchy (Jost + Noto Sans Thai) */
-    --font-heading: 'Jost', 'Noto Sans Thai', Arial, sans-serif;
-    --font-body: 'Jost', 'Noto Sans Thai', Arial, sans-serif;
-    --font-price: 'Jost', Arial, sans-serif;
+    /* Typography Hierarchy (Prompt + Noto Sans Thai) */
+    --font-heading: 'Prompt', 'Noto Sans Thai', Arial, sans-serif;
+    --font-body: 'Prompt', 'Noto Sans Thai', Arial, sans-serif;
+    --font-price: 'Prompt', Arial, sans-serif;
 
-    /* Elevation: Flat! Zero drop shadows */
-    --shadow-sm: none;
-    --shadow-md: none;
-    --shadow-lg: none;
-    --shadow-hover: none;
+    /* Elevation: Soft warm shadows */
+    --shadow-sm: 0 1px 3px rgba(60, 40, 20, 0.06);
+    --shadow-md: 0 2px 8px rgba(60, 40, 20, 0.08);
+    --shadow-lg: 0 4px 16px rgba(60, 40, 20, 0.1);
+    --shadow-hover: 0 4px 12px rgba(200, 112, 42, 0.15);
 
-    /* Shape & Radius System */
-    --radius-none: 0px;
-    --radius-sm: 0px;                  /* Flat surface tier */
+    /* Shape & Radius System — Soft Rounded */
+    --radius-none: 12px;
+    --radius-sm: 8px;                  /* Small rounded tier */
     --radius-md: 30px;                 /* 30px pill buttons */
     --radius-lg: 30px;                 /* Pill tier */
     --radius-xl: 40px;                 /* Large pill tier */
@@ -208,19 +208,19 @@ p {
     box-shadow: none;
 }
 
-/* Secondary CTA / Outline: White fill, black text and border */
+/* Secondary CTA / Outline */
 .btn-secondary,
 .btn-outline {
     background-color: #ffffff;
-    color: #000000 !important;
-    border: 1px solid #000000;
+    color: var(--color-ink) !important;
+    border: 1px solid var(--color-hairline);
 }
 
 .btn-secondary:hover,
 .btn-outline:hover {
-    background-color: #000000;
-    color: #ffffff !important;
-    border-color: #000000;
+    background-color: var(--color-bg-alt);
+    color: var(--color-ink) !important;
+    border-color: var(--color-primary);
     transform: none;
     box-shadow: none;
 }
@@ -228,7 +228,7 @@ p {
 /* Hero Button: White pill over dark/green ground */
 .btn-hero {
     background-color: #ffffff;
-    color: #000000 !important;
+    color: var(--color-ink) !important;
     border: 1px solid #ffffff;
     border-radius: var(--radius-pill);
     padding: 11px 24px;
@@ -238,7 +238,7 @@ p {
 
 .btn-hero:hover {
     background-color: #f0f0f0;
-    color: #000000 !important;
+    color: var(--color-ink) !important;
 }
 
 .btn-accent {
@@ -368,7 +368,7 @@ p {
     font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     letter-spacing: -0.02em;
     text-decoration: none;
 }
@@ -395,7 +395,7 @@ p {
     font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     position: relative;
@@ -433,7 +433,7 @@ p {
 .nav-cart {
     position: relative;
     font-size: 1.3rem;
-    color: #000000;
+    color: var(--color-ink);
     display: flex;
     align-items: center;
     padding: 6px;
@@ -475,14 +475,14 @@ p {
     font-family: var(--font-heading);
     font-size: 0.88rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     padding: 8px 16px;
     border-radius: var(--radius-pill);
     transition: var(--transition);
 }
 
 .nav-user-btn:hover {
-    border-color: #000000;
+    border-color: var(--color-ink);
     background-color: #f7f7f7;
 }
 
@@ -512,7 +512,7 @@ p {
 .user-dropdown a {
     display: block;
     padding: 10px 20px;
-    color: #000000;
+    color: var(--color-ink);
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
@@ -540,8 +540,8 @@ p {
     justify-content: center;
     padding: 9px 18px;
     background-color: #ffffff;
-    color: #000000 !important;
-    border: 1px solid #000000;
+    color: var(--color-ink) !important;
+    border: 1px solid var(--color-ink);
     border-radius: var(--radius-pill);
     font-family: var(--font-heading);
     font-weight: 700;
@@ -552,7 +552,7 @@ p {
 
 .nav-login-btn:hover {
     background-color: #f5f5f5;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 /* Signature Primary CTA button in top-nav: "สั่งเลย" */
@@ -596,7 +596,7 @@ p {
     display: block;
     width: 24px;
     height: 2px;
-    background-color: #000000;
+    background-color: var(--color-ink);
     transition: var(--transition);
 }
 
@@ -655,7 +655,7 @@ p {
     border: none;
     font-size: 1.4rem;
     cursor: pointer;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .mobile-nav-links {
@@ -669,7 +669,7 @@ p {
     font-family: var(--font-heading);
     font-size: 1rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     padding: 10px 0;
     border-bottom: 1px solid #f0f0f0;
     text-decoration: none;
@@ -701,7 +701,7 @@ p {
 }
 
 .product-card:hover {
-    border-color: #000000;
+    border-color: var(--color-ink);
     box-shadow: none;
     transform: none;
 }
@@ -710,7 +710,7 @@ p {
     position: relative;
     width: 100%;
     padding-top: 75%;
-    background-color: #f7f7f7;
+    background-color: var(--color-bg-alt);
     overflow: hidden;
 }
 
@@ -731,7 +731,7 @@ p {
     position: absolute;
     top: 14px;
     left: 14px;
-    background-color: #000000;
+    background-color: var(--color-ink);
     color: #ffffff;
     padding: 5px 14px;
     border-radius: var(--radius-pill);
@@ -763,13 +763,13 @@ p {
     font-family: var(--font-heading);
     font-size: 1.18rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 8px;
     line-height: 1.35;
 }
 
 .product-card-name a {
-    color: #000000;
+    color: var(--color-ink);
     text-decoration: none;
 }
 
@@ -801,7 +801,7 @@ p {
     font-family: var(--font-price);
     font-size: 1.35rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .product-card-btn {
@@ -845,14 +845,14 @@ p {
     font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
-    color: #000000;
+    color: var(--color-ink);
     font-size: 0.88rem;
     text-decoration: none;
 }
 
 .filter-btn:hover {
-    border-color: #000000;
-    color: #000000;
+    border-color: var(--color-ink);
+    color: var(--color-ink);
 }
 
 .filter-btn.active {
@@ -865,7 +865,7 @@ p {
    Brand Story Section
    ============================================= */
 .story-section {
-    background-color: #ffffff;
+    background-color: var(--color-bg);
     border-top: 1px solid var(--color-hairline);
 }
 
@@ -881,7 +881,7 @@ p {
     overflow: hidden;
     box-shadow: none;
     aspect-ratio: 4 / 3;
-    background-color: #f7f7f7;
+    background-color: var(--color-bg-alt);
     border: 1px solid var(--color-hairline);
     display: flex;
     align-items: center;
@@ -913,7 +913,7 @@ p {
     align-items: center;
     gap: 10px;
     font-weight: 600;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .story-features li::before {
@@ -946,7 +946,7 @@ p {
     width: 44px;
     height: 44px;
     border-radius: var(--radius-full);
-    background: #000000;
+    background: var(--color-primary);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -966,7 +966,7 @@ p {
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .step-card p {
@@ -1018,7 +1018,7 @@ p {
    ============================================= */
 .product-detail {
     padding: 40px 0 80px;
-    background-color: #ffffff;
+    background-color: var(--color-bg);
 }
 
 .product-detail-grid {
@@ -1031,7 +1031,7 @@ p {
 .product-detail-image {
     border-radius: var(--radius-none);
     overflow: hidden;
-    background-color: #f7f7f7;
+    background-color: var(--color-bg-alt);
     border: 1px solid var(--color-hairline);
     aspect-ratio: 1;
     display: flex;
@@ -1051,7 +1051,7 @@ p {
     font-family: var(--font-heading);
     font-size: clamp(1.8rem, 3.5vw, 2.4rem);
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 0.5rem;
     line-height: 1.3;
 }
@@ -1070,7 +1070,7 @@ p {
     font-family: var(--font-price);
     font-size: 2.2rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 1.5rem;
 }
 
@@ -1100,7 +1100,7 @@ p {
    ============================================= */
 .cart-page {
     padding: 40px 0 80px;
-    background-color: #ffffff;
+    background-color: var(--color-bg);
 }
 
 .page-header {
@@ -1111,7 +1111,7 @@ p {
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .page-header p {
@@ -1130,7 +1130,7 @@ p {
 }
 
 .cart-table thead {
-    background-color: #f7f7f7;
+    background-color: var(--color-bg-alt);
     border-bottom: 1px solid var(--color-hairline);
 }
 
@@ -1142,7 +1142,7 @@ p {
     font-size: 0.88rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .cart-table td {
@@ -1154,7 +1154,7 @@ p {
 .cart-item-name {
     font-family: var(--font-heading);
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     text-decoration: none;
 }
 
@@ -1165,7 +1165,7 @@ p {
 .cart-price {
     font-family: var(--font-price);
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .cart-remove {
@@ -1204,7 +1204,7 @@ p {
     font-family: var(--font-heading);
     font-size: 1.3rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 1.2rem;
     padding-bottom: 0.8rem;
     border-bottom: 1px solid var(--color-hairline);
@@ -1218,13 +1218,13 @@ p {
 }
 
 .summary-row.total {
-    border-top: 1px solid #000000;
+    border-top: 1px solid var(--color-ink);
     margin-top: 12px;
     padding-top: 16px;
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 1.25rem;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .summary-row.total .cart-price {
@@ -1232,12 +1232,12 @@ p {
 }
 
 .free-shipping-note {
-    background-color: #f7f7f7;
+    background-color: var(--color-bg-alt);
     padding: 10px 14px;
     border: 1px solid var(--color-hairline);
     border-radius: var(--radius-none);
     font-size: 0.85rem;
-    color: #000000;
+    color: var(--color-ink);
     margin: 1.2rem 0;
     text-align: center;
 }
@@ -1248,7 +1248,7 @@ p {
 .form-page {
     padding: 50px 0 90px;
     min-height: 65vh;
-    background-color: #ffffff;
+    background-color: var(--color-bg);
 }
 
 .form-container {
@@ -1274,7 +1274,7 @@ p {
     font-family: var(--font-heading);
     font-size: 1.9rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 0.5rem;
 }
 
@@ -1293,7 +1293,7 @@ p {
     font-weight: 700;
     margin-bottom: 6px;
     font-size: 0.88rem;
-    color: #000000;
+    color: var(--color-ink);
     letter-spacing: 0.02em;
 }
 
@@ -1308,7 +1308,7 @@ p {
     border-radius: var(--radius-none);
     font-family: var(--font-body);
     font-size: 0.95rem;
-    color: #000000;
+    color: var(--color-ink);
     transition: var(--transition);
     background-color: #ffffff;
     box-shadow: none;
@@ -1341,7 +1341,7 @@ select.form-control {
 }
 
 .form-footer a {
-    color: #000000;
+    color: var(--color-ink);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1406,9 +1406,9 @@ select.form-control {
 }
 
 .checkout-item-info { flex: 1; }
-.checkout-item-name { font-family: var(--font-heading); font-weight: 700; font-size: 0.92rem; color: #000000; }
+.checkout-item-name { font-family: var(--font-heading); font-weight: 700; font-size: 0.92rem; color: var(--color-ink); }
 .checkout-item-qty { color: var(--color-ink-muted); font-size: 0.85rem; }
-.checkout-item-price { font-family: var(--font-price); font-weight: 700; color: #000000; }
+.checkout-item-price { font-family: var(--font-price); font-weight: 700; color: var(--color-ink); }
 
 /* =============================================
    Payment Page
@@ -1445,7 +1445,7 @@ select.form-control {
     font-family: var(--font-price);
     font-size: 2.6rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .payment-methods {
@@ -1530,15 +1530,15 @@ select.form-control {
 }
 
 .timeline-item.completed .timeline-dot {
-    background-color: #000000;
-    border-color: #000000;
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
 }
 
 .timeline-title {
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 1.05rem;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 4px;
 }
 
@@ -1570,7 +1570,7 @@ select.form-control {
     width: 80px;
     height: 80px;
     border-radius: var(--radius-full);
-    background-color: #000000;
+    background-color: var(--color-ink);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -1600,7 +1600,7 @@ select.form-control {
     font-weight: 700;
     font-size: 0.88rem;
     text-transform: uppercase;
-    color: #000000;
+    color: var(--color-ink);
     border-bottom: 1px solid var(--color-hairline);
 }
 
@@ -1619,7 +1619,7 @@ select.form-control {
     font-family: var(--font-heading);
     font-size: 0.78rem;
     font-weight: 700;
-    background-color: #000000;
+    background-color: var(--color-ink);
 }
 
 .status-badge.status-completed {
@@ -1684,7 +1684,7 @@ select.form-control {
     font-family: var(--font-heading);
     font-size: 1.2rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 0.5rem;
 }
 
@@ -1714,7 +1714,7 @@ select.form-control {
     font-family: var(--font-heading);
     font-size: 1.6rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--color-ink);
     margin-bottom: 0.5rem;
 }
 
@@ -1738,7 +1738,7 @@ select.form-control {
 }
 
 .breadcrumb a:hover {
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .breadcrumb span {
@@ -1770,7 +1770,7 @@ select.form-control {
     background-color: var(--color-surface-dark);
     color: #ffffff;
     padding: 60px 0 30px;
-    border-top: 1px solid #1a1a1a;
+    border-top: 1px solid #3D2B1F;
 }
 
 .footer-container {
@@ -1784,7 +1784,7 @@ select.form-control {
     grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 3rem;
     padding-bottom: 45px;
-    border-bottom: 1px solid #222222;
+    border-bottom: 1px solid #3D2B1F;
 }
 
 .footer-title {
@@ -1904,7 +1904,7 @@ select.form-control {
     width: 38px;
     height: 38px;
     border-radius: var(--radius-full);
-    background: #1a1a1a;
+    background: #3D2B1F;
     color: #ffffff;
     text-decoration: none;
     transition: var(--transition);

@@ -35,7 +35,7 @@ include __DIR__ . '/includes/header.php';
 <section class="section masonry-catalog">
     <div class="container">
         <header class="page-header text-center">
-            <h1>สินค้าของเรา</h1>
+            <h1>เมนูของเรา</h1>
             <p>เลือกชมเฉาก๊วยถ้วย เครื่องดื่ม และชุดเฉาก๊วย</p>
         </header>
 

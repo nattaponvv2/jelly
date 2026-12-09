@@ -6,10 +6,10 @@
 .rubber-segment,
 .nav-links.rubber-segment,
 body.home-page .nav-links.rubber-segment {
-  --rs-track: #27272a;
-  --rs-thumb: #fafafa;
-  --rs-ink: #fafafa;
-  --rs-ink-active: #18181b;
+  --rs-track: transparent;
+  --rs-thumb: var(--color-primary);
+  --rs-ink: var(--color-ink);
+  --rs-ink-active: #ffffff;
   --rs-radius: 12px;
   --rs-inset: 3px;
   --rs-thumb-radius: 9px;

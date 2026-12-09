@@ -1,16 +1,9 @@
 /* =============================================
-   Shake Shack Masonry Products Catalog
-   Based on shake-shack.design.md
-   - Pure White canvas (#ffffff)
-   - 30px pill filter buttons (Active: #418613, Inactive: #ffffff + hairline)
-   - 0px flat border-radius for product cards
-   - Flat elevation (zero drop shadows)
-   - 30px pill badges in Pure Black (#000000)
-   - Jost typography hierarchy (400 / 700)
+   Masonry product catalog in the warm storefront palette.
    ============================================= */
 
 .masonry-catalog {
-    background: #ffffff;
+    background: var(--color-bg);
     padding: 60px 0 80px;
 }
 
@@ -19,7 +12,7 @@
 }
 
 .masonry-catalog .page-header h1 {
-    color: #000000;
+    color: var(--color-ink);
     font-family: var(--font-heading);
     font-size: clamp(2rem, 3.5vw, 2.6rem);
     font-weight: 700;
@@ -35,7 +28,7 @@
 .masonry-catalog .filter-btn {
     border: 1px solid var(--color-hairline);
     background: #ffffff;
-    color: #000000;
+    color: var(--color-ink);
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 0.88rem;
@@ -46,8 +39,8 @@
 }
 
 .masonry-catalog .filter-btn:hover {
-    border-color: #000000;
-    color: #000000;
+    border-color: var(--color-ink);
+    color: var(--color-ink);
 }
 
 .masonry-catalog .filter-btn.active {
@@ -67,42 +60,35 @@
     break-inside: avoid;
     margin: 0 0 24px;
     overflow: hidden;
-    border-radius: var(--radius-none); /* Flat 0px */
+    border-radius: var(--radius-none);
     border: 1px solid var(--color-hairline);
-    background: #ffffff;
-    color: #ffffff;
+    background: var(--color-bg-white);
+    color: var(--color-ink);
     text-decoration: none;
-    box-shadow: none;
+    box-shadow: var(--shadow-sm);
     transition:
         border-color 0.2s ease,
-        opacity 0.45s ease,
-        transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 
 .masonry-product:hover {
-    border-color: #000000;
-    box-shadow: none;
-}
-
-.masonry-products.is-enhanced .masonry-product:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(18px);
-}
-
-.masonry-products.is-enhanced .masonry-product.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: var(--masonry-delay, 0ms);
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
 }
 
 .masonry-product.has-image {
-    color: #ffffff;
+    color: var(--color-ink);
 }
 
 .masonry-product__image {
     display: block;
     width: 100%;
+    aspect-ratio: 4 / 3;
     height: auto;
+    object-fit: cover;
+    background: var(--color-bg-alt);
     transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -114,8 +100,8 @@
     z-index: 2;
     padding: 6px 14px;
     border-radius: var(--radius-pill);
-    color: #ffffff;
-    background: #000000;
+    color: var(--color-primary-dark);
+    background: var(--color-bg-alt);
     font-family: var(--font-heading);
     font-size: 0.74rem;
     font-weight: 700;
@@ -124,36 +110,27 @@
 }
 
 .masonry-product__caption {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 50px 20px 18px;
-    color: #ffffff;
-    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.88) 100%);
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    gap: 7px;
+    padding: 18px;
+    color: var(--color-ink);
 }
 
 .masonry-product__category {
-    color: #d1d5db;
+    color: var(--color-ink-muted);
     font-family: var(--font-heading);
     font-size: 0.76rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
 }
 
 .masonry-product__name {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-size: 1.12rem;
     font-weight: 700;
     line-height: 1.35;
-    color: #ffffff;
+    color: var(--color-ink);
 }
 
 .masonry-product__description {
@@ -161,7 +138,7 @@
     overflow: hidden;
     font-size: 0.86rem;
     line-height: 1.55;
-    color: #e5e7eb;
+    color: var(--color-ink-muted);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }
@@ -172,48 +149,32 @@
     justify-content: space-between;
     gap: 12px;
     margin-top: 6px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 12px;
+    border-top: 1px solid var(--color-hairline);
     font-family: var(--font-heading);
     font-size: 0.86rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--color-ink);
 }
 
 .masonry-product__details strong {
-    color: #ffffff;
+    color: var(--color-primary-dark);
     font-family: var(--font-price);
     font-size: 1.15rem;
     font-weight: 700;
 }
 
 .masonry-product__details span {
-    color: #ffffff;
+    color: var(--color-primary);
 }
 
 /* Fallback Card when no image */
 .masonry-product.no-image {
     display: flex;
-    min-height: 270px;
     align-items: stretch;
-    background: #ffffff;
+    background: var(--color-bg-white);
     border: 1px solid var(--color-hairline);
-    color: #000000;
-}
-
-.masonry-product.no-image[data-placeholder-size="tall"] {
-    min-height: 360px;
-}
-
-.masonry-product.no-image[data-placeholder-size="compact"] {
-    min-height: 230px;
-}
-
-.masonry-product.no-image:nth-child(4n + 1),
-.masonry-product.no-image:nth-child(4n + 2),
-.masonry-product.no-image:nth-child(4n + 3),
-.masonry-product.no-image:nth-child(4n) {
-    background: #ffffff;
+    color: var(--color-ink);
 }
 
 .masonry-product__text {
@@ -221,9 +182,9 @@
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 9px;
-    padding: 24px;
+    padding: 20px;
 }
 
 .masonry-product.no-image .masonry-product__category {
@@ -235,7 +196,7 @@
 }
 
 .masonry-product.no-image .masonry-product__name {
-    color: #000000;
+    color: var(--color-ink);
     font-family: var(--font-heading);
     font-size: clamp(1.3rem, 2vw, 1.7rem);
     font-weight: 700;
@@ -249,13 +210,13 @@
 
 .masonry-product.no-image .masonry-product__details {
     width: 100%;
-    color: #000000;
+    color: var(--color-ink);
     border-top: 1px solid var(--color-hairline);
     padding-top: 12px;
 }
 
 .masonry-product.no-image .masonry-product__details strong {
-    color: #000000;
+    color: var(--color-ink);
 }
 
 .masonry-product.no-image .masonry-product__details span {
@@ -270,17 +231,11 @@
 @media (hover: hover) {
     .masonry-product:hover {
         z-index: 1;
-        border-color: #000000;
+        border-color: var(--color-primary-light);
     }
 
     .masonry-product.has-image:hover .masonry-product__image {
         transform: scale(1.04);
-    }
-
-    .masonry-product.has-image:hover .masonry-product__caption,
-    .masonry-product.has-image:focus-visible .masonry-product__caption {
-        opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -301,23 +256,8 @@
         margin-bottom: 16px;
     }
 
-    .masonry-product__caption {
-        padding: 55px 16px 16px;
-        opacity: 1;
-        transform: none;
-    }
-
-    .masonry-product.no-image,
-    .masonry-product.no-image[data-placeholder-size="tall"] {
-        min-height: 270px;
-    }
-
-    .masonry-product.no-image[data-placeholder-size="compact"] {
-        min-height: 220px;
-    }
-
     .masonry-product__text {
-        padding: 20px;
+        padding: 18px;
     }
 }
 
