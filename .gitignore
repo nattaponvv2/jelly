@@ -1,5 +1,6 @@
 .env
 .env.*
 !.env.example
+includes/config.local.php
 uploads/slips/*
 !uploads/slips/.gitkeep

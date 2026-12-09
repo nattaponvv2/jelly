@@ -1,10 +1,7 @@
 /* =============================================
-   Shake Shack Gooey Nav
-   Based on shake-shack.design.md:
+   Gooey Nav — Warm Caramel & Cream Theme
    - Clean White background & Hairline border
-   - Single Forest Green (#418613) active voltage pill
-   - Jost 700 uppercase nav typography (14px)
-   - Zero drop shadows
+   - Single Burnt Caramel (#B85A1D) active pill
    ============================================= */
 
 .nav-links.gooey-nav {
@@ -31,7 +28,7 @@
     left: 3px;
     width: 0;
     border-radius: var(--radius-pill);
-    background: var(--color-primary); /* Forest Green #418613 */
+    background: var(--color-primary); /* Burnt Caramel */
     box-shadow: none;
     opacity: 0;
     pointer-events: none;

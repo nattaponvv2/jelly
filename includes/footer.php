@@ -22,6 +22,7 @@
                     <li><a href="<?php echo SITE_URL; ?>/about.php">เกี่ยวกับเรา</a></li>
                     <li><a href="<?php echo SITE_URL; ?>/cart.php">ตะกร้าสินค้า</a></li>
                     <li><a href="<?php echo SITE_URL; ?>/order-tracking.php">ติดตามคำสั่งซื้อ</a></li>
+                    <li><a href="<?php echo SITE_URL; ?>/survey.php">ประเมินความพึงพอใจ</a></li>
                 </ul>
             </div>
 
@@ -70,8 +71,5 @@
 
 <script src="<?php echo SITE_URL; ?>/assets/js/main.js"></script>
 <script src="<?php echo SITE_URL; ?>/assets/js/rubber-segment.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/rubber-segment.js'); ?>"></script>
-<?php if ($hasMasonryProducts ?? false): ?>
-    <script src="<?php echo SITE_URL; ?>/assets/js/masonry-products.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/masonry-products.js'); ?>"></script>
-<?php endif; ?>
 </body>
 </html>

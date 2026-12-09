@@ -42,18 +42,24 @@ if ($currentPage === 'index.php') {
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍵</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/style.css">
-    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+    <?php
+    $cssVer = static function (string $file): string {
+        $path = __DIR__ . '/../assets/css/' . $file;
+        return is_file($path) ? (string) filemtime($path) : '1';
+    };
+    ?>
+    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/style.css?v=<?php echo $cssVer('style.css'); ?>">
+    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/responsive.css?v=<?php echo $cssVer('responsive.css'); ?>">
     <?php if (isset($pageStylesheet)): ?>
-        <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/<?php echo rawurlencode($pageStylesheet); ?>">
+        <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/<?php echo rawurlencode($pageStylesheet); ?>?v=<?php echo $cssVer($pageStylesheet); ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/rubber-segment.css">
+    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/rubber-segment.css?v=<?php echo $cssVer('rubber-segment.css'); ?>">
     <?php if ($hasMasonryProducts): ?>
-        <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/masonry-products.css">
+        <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/masonry-products.css?v=<?php echo $cssVer('masonry-products.css'); ?>">
     <?php endif; ?>
     <?php if ($hasCommerceStyles): ?>
-        <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/commerce.css">
+        <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/commerce.css?v=<?php echo $cssVer('commerce.css'); ?>">
     <?php endif; ?>
 </head>
 <body class="<?php echo isset($bodyClass) ? sanitize($bodyClass) : ''; ?>">

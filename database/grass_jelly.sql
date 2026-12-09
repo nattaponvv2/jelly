@@ -121,3 +121,28 @@ INSERT INTO products (category_id, name, description, price, image, stock, is_ac
 (2, 'น้ำเฉาก๊วยนมสด', 'น้ำเฉาก๊วยผสมนมสด หวานมัน ดื่มง่าย ให้ความสดชื่น เหมาะกับอากาศร้อนๆ ของเมืองไทย', 30.00, 'product-5.jpg', 100, 1),
 (3, 'เฉาก๊วยกล่องใหญ่', 'เฉาก๊วยสดแพ็คกล่อง ปริมาณเยอะ สำหรับทานที่บ้าน แบ่งปันกับครอบครัว หรือเลี้ยงเพื่อน', 50.00, 'product-6.jpg', 50, 1),
 (3, 'ชุดเฉาก๊วยปาร์ตี้', 'เฉาก๊วยกล่องใหญ่พร้อมน้ำเชื่อมและท็อปปิ้ง 3 อย่าง (ลูกบัว ถั่วแดง ข้าวเหนียว) คุ้มสุดๆ เหมาะจัดเลี้ยง', 120.00, 'product-7.jpg', 30, 1);
+
+-- =============================================
+-- ตาราง: satisfaction_surveys (แบบประเมินความพึงพอใจ)
+-- q1-q10 = คะแนน 1-5 ตามข้อคำถามใน includes/survey.php
+-- =============================================
+CREATE TABLE IF NOT EXISTS satisfaction_surveys (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT DEFAULT NULL,
+    respondent_type ENUM('student','staff','public') NOT NULL,
+    gender ENUM('male','female','other') NOT NULL,
+    q1 TINYINT UNSIGNED NOT NULL,
+    q2 TINYINT UNSIGNED NOT NULL,
+    q3 TINYINT UNSIGNED NOT NULL,
+    q4 TINYINT UNSIGNED NOT NULL,
+    q5 TINYINT UNSIGNED NOT NULL,
+    q6 TINYINT UNSIGNED NOT NULL,
+    q7 TINYINT UNSIGNED NOT NULL,
+    q8 TINYINT UNSIGNED NOT NULL,
+    q9 TINYINT UNSIGNED NOT NULL,
+    q10 TINYINT UNSIGNED NOT NULL,
+    suggestion TEXT DEFAULT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_survey_created (created_at),
+    CONSTRAINT fk_survey_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -66,7 +66,7 @@ $currentPage = 'dashboard';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>แดชบอร์ด - ระบบจัดการ | <?= SITE_NAME ?></title>
-    <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/admin.css?v=20261125">
 </head>
 <body>
 <div class="admin-wrapper">

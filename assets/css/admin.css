@@ -35,7 +35,7 @@ a {
 /* Sidebar */
 .admin-sidebar {
     width: 260px;
-    background-color: #000000;
+    background-color: #2C1A0E;
     color: #fff;
     position: fixed;
     top: 0;
@@ -55,7 +55,7 @@ a {
 .sidebar-header h2 {
     font-size: 18px;
     font-weight: 700;
-    color: #C8E6C9;
+    color: #E8C9A0;
 }
 
 .sidebar-header small {
@@ -82,13 +82,13 @@ a {
 .sidebar-nav li a:hover {
     background-color: rgba(255,255,255,0.1);
     color: #fff;
-    border-left-color: #A5D6A7;
+    border-left-color: #D4A574;
 }
 
 .sidebar-nav li a.active {
     background-color: rgba(255,255,255,0.15);
     color: #fff;
-    border-left-color: #66BB6A;
+    border-left-color: #C8702A;
     font-weight: 600;
 }
 
@@ -265,7 +265,7 @@ a {
 }
 
 .admin-table tr:hover {
-    background-color: #f8fdf5;
+    background-color: #FFF5EC;
 }
 
 .admin-table td img.thumb {
@@ -308,7 +308,7 @@ a {
 }
 
 .btn-primary {
-    background-color: #418613;
+    background-color: #C8702A;
     color: #fff;
 }
 
@@ -379,8 +379,8 @@ a {
 
 .form-control:focus {
     outline: none;
-    border-color: #4CAF50;
-    box-shadow: 0 0 0 3px rgba(76,175,80,0.1);
+    border-color: #C8702A;
+    box-shadow: 0 0 0 3px rgba(200, 112, 42, 0.1);
 }
 
 select.form-control {
@@ -495,15 +495,15 @@ textarea.form-control {
 }
 
 .pagination a:hover {
-    background-color: #418613;
+    background-color: #C8702A;
     color: #fff;
-    border-color: #418613;
+    border-color: #C8702A;
 }
 
 .pagination .active {
-    background-color: #418613;
+    background-color: #C8702A;
     color: #fff;
-    border-color: #418613;
+    border-color: #C8702A;
     font-weight: 600;
 }
 
@@ -614,7 +614,7 @@ textarea.form-control {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000000;
+    background: #2C1A0E;
     padding: 20px;
 }
 

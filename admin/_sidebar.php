@@ -67,6 +67,12 @@ try {
                 <span>จัดการสมาชิก</span>
             </a>
         </li>
+        <li>
+            <a href="<?= SITE_URL ?>/admin/survey-results.php" class="<?= ($currentPage ?? '') === 'survey' ? 'active' : '' ?>">
+                <span class="nav-icon">⭐</span>
+                <span>ผลประเมินความพึงพอใจ</span>
+            </a>
+        </li>
         <li style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 12px; padding-top: 8px;">
             <a href="<?= SITE_URL ?>/" target="_blank">
                 <span class="nav-icon">🌐</span>

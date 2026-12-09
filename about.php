@@ -9,7 +9,7 @@ include __DIR__ . '/includes/header.php';
 <section class="about-hero">
     <div class="container">
         <h1>เรื่องราวของร้านเฉาก๊วยออนไลน์</h1>
-        <p>ช่องทางออนไลน์สำหรับนำเสนอเมนูเฉาก๊วยและอำนวยความสะดวกในการเลือกชมสินค้า</p>
+        <p>เฉาก๊วยสมุนไพรพื้นบ้าน แก้ร้อนใน ดับกระหาย สั่งง่ายผ่านเว็บ ส่งถึงมือในนครปฐม</p>
     </div>
 </section>
 
@@ -18,9 +18,9 @@ include __DIR__ . '/includes/header.php';
         <div class="story-image" role="img" aria-label="ภาพประกอบเมนูเฉาก๊วย">🍮</div>
         <div class="story-content">
             <h2>ที่มาของโครงงาน</h2>
-            <p>โครงงานนี้จัดทำขึ้นเพื่อศึกษาและพัฒนาช่องทางจำหน่ายเฉาก๊วยผ่านเว็บไซต์ ให้ลูกค้าสามารถดูข้อมูลสินค้าได้สะดวกขึ้น</p>
-            <p>เว็บไซต์พัฒนาด้วย PHP, HTML, CSS และ MySQL โดยเริ่มจากแสดงรายการสินค้าและข้อมูลร้าน ก่อนต่อยอดระบบสั่งซื้อในขั้นตอนถัดไป</p>
-            <p>โครงงานดำเนินงานโดยอ้างอิงบริบทของวิทยาลัยอาชีวศึกษานครปฐมและพื้นที่จัดส่งโดยรอบ</p>
+            <p>เฉาก๊วยเป็นขนมหวานและเครื่องดื่มสมุนไพรที่คนไทยคุ้นเคย ช่วยแก้ร้อนในและดับกระหาย เหมาะกับอากาศเมืองไทย แต่ร้านเฉาก๊วยดั้งเดิมส่วนใหญ่ยังไม่มีช่องทางขายออนไลน์</p>
+            <p>ร้านเฉาก๊วยออนไลน์จึงเกิดขึ้นจากโครงงานพัฒนากลยุทธ์การขายเฉาก๊วยออนไลน์ ของวิทยาลัยอาชีวศึกษานครปฐม เพื่อให้นักเรียน นักศึกษา บุคลากร และคนในพื้นที่สั่งเฉาก๊วยได้ทุกที่ทุกเวลา</p>
+            <p>เว็บไซต์พัฒนาด้วย PHP, HTML, CSS และฐานข้อมูล MySQL มีทั้งแคตตาล็อกสินค้า ระบบสั่งซื้อ ชำระเงิน และติดตามสถานะคำสั่งซื้อ</p>
         </div>
     </div>
 </section>
@@ -28,26 +28,27 @@ include __DIR__ . '/includes/header.php';
 <section class="section" style="background-color: var(--color-bg-alt);">
     <div class="container">
         <h2 class="section-title">สิ่งที่ลูกค้าสามารถทำได้</h2>
-        <p class="section-subtitle">หน้าเว็บส่วนนี้พร้อมให้ทดลองชมรายการสินค้า</p>
+        <p class="section-subtitle">สั่งเฉาก๊วยได้ครบจบในเว็บเดียว</p>
         <div class="about-features">
             <article class="about-feature">
-                <div class="icon" aria-hidden="true">📋</div>
-                <h3>ดูรายการสินค้า</h3>
-                <p>เลือกกรองเมนูตามหมวดหมู่และดูรายละเอียดสินค้าได้</p>
-            </article>
-            <article class="about-feature">
                 <div class="icon" aria-hidden="true">🥤</div>
-                <h3>เลือกชมหลายเมนู</h3>
-                <p>มีเมนูเฉาก๊วยถ้วย เครื่องดื่ม และเฉาก๊วยแบบกล่อง</p>
+                <h3>เลือกเมนูที่ชอบ</h3>
+                <p>มีทั้งเฉาก๊วยถ้วย น้ำเฉาก๊วย และเฉาก๊วยกล่องใหญ่ กรองตามหมวดหมู่ได้</p>
             </article>
             <article class="about-feature">
-                <div class="icon" aria-hidden="true">🧑‍💻</div>
-                <h3>พัฒนาต่อเป็นลำดับ</h3>
-                <p>ระบบตะกร้า สั่งซื้อ และชำระเงินเป็นงานในเฟสถัดไป</p>
+                <div class="icon" aria-hidden="true">🛒</div>
+                <h3>สั่งและจ่ายออนไลน์</h3>
+                <p>ใส่ตะกร้า ยืนยันคำสั่งซื้อ แล้วจ่ายผ่านพร้อมเพย์หรือโอนเงินพร้อมแนบสลิป</p>
+            </article>
+            <article class="about-feature">
+                <div class="icon" aria-hidden="true">📦</div>
+                <h3>ติดตามสถานะได้ตลอด</h3>
+                <p>ดูได้ว่าออร์เดอร์อยู่ขั้นไหน ตั้งแต่ตรวจสลิป เตรียมสินค้า จนจัดส่งถึงมือ</p>
             </article>
         </div>
-        <p class="text-center" style="margin-top: 2rem;">
-            <a class="btn btn-primary" href="<?= SITE_URL ?>/products.php">เลือกชมสินค้า</a>
+        <p class="text-center" style="margin-top: 2rem; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+            <a class="btn btn-primary" href="<?= SITE_URL ?>/products.php">เลือกเมนูเลย</a>
+            <a class="btn btn-outline" href="<?= SITE_URL ?>/survey.php">ช่วยประเมินความพึงพอใจ</a>
         </p>
     </div>
 </section>

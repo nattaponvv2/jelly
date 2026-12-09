@@ -1,4 +1,3 @@
-
 <?php
 /**
  * ไฟล์ตั้งค่าหลักของระบบ
@@ -6,19 +5,43 @@
  */
 
 // =============================================
-// การเชื่อมต่อฐานข้อมูล InfinityFree
+// Environment variables override private host-specific settings.
 // =============================================
-define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-define('DB_NAME', getenv('DB_NAME') ?: 'grass_jelly_shop');
-define('DB_USER', getenv('DB_USER') ?: '');
-define('DB_PASS', getenv('DB_PASS') ?: '');
+$localDbConfigPath = __DIR__ . '/config.local.php';
+$localDbConfig = is_file($localDbConfigPath) ? require $localDbConfigPath : [];
+
+if (!is_array($localDbConfig)) {
+    throw new UnexpectedValueException('includes/config.local.php must return an array.');
+}
+
+$dbHost = getenv('DB_HOST');
+$dbName = getenv('DB_NAME');
+$dbUser = getenv('DB_USER');
+$dbPass = getenv('DB_PASS');
+
+define('DB_HOST', $dbHost !== false && $dbHost !== '' ? $dbHost : ($localDbConfig['DB_HOST'] ?? 'sql311.infinityfree.com'));
+define('DB_NAME', $dbName !== false && $dbName !== '' ? $dbName : ($localDbConfig['DB_NAME'] ?? 'if0_43486731_grass_jelly_shop'));
+define('DB_USER', $dbUser !== false && $dbUser !== '' ? $dbUser : ($localDbConfig['DB_USER'] ?? 'if0_43486731'));
+define('DB_PASS', $dbPass !== false && $dbPass !== '' ? $dbPass : ($localDbConfig['DB_PASS'] ?? ''));
 
 // =============================================
 // ข้อมูลเว็บไซต์
 // =============================================
 define('SITE_NAME', 'ร้านเฉาก๊วยออนไลน์');
 define('SITE_TAGLINE', 'เฉาก๊วยสมุนไพร สดใหม่ทุกวัน');
-define('SITE_URL', 'https://mygrassjelly.page.gd');
+// บนเครื่อง (localhost / XAMPP) ใช้ URL ของเครื่องอัตโนมัติ บนโฮสต์จริงใช้โดเมนจริง
+$siteUrlEnv = getenv('SITE_URL');
+$requestHost = $_SERVER['HTTP_HOST'] ?? '';
+if ($siteUrlEnv !== false && $siteUrlEnv !== '') {
+    define('SITE_URL', rtrim($siteUrlEnv, '/'));
+} elseif (preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $requestHost)) {
+    $projectRoot = str_replace('\\', '/', realpath(__DIR__ . '/..'));
+    $docRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '');
+    $basePath = ($docRoot !== '' && stripos($projectRoot, $docRoot) === 0) ? substr($projectRoot, strlen($docRoot)) : '';
+    define('SITE_URL', 'http://' . $requestHost . rtrim($basePath, '/'));
+} else {
+    define('SITE_URL', 'https://mygrassjelly.page.gd');
+}
 
 // =============================================
 // การอัปโหลดไฟล์
